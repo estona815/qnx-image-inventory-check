@@ -1,0 +1,8 @@
+Offset Size Name
+ 0 20 *.boot
+ 20 10 Startup-header flags1=0x1
+ 30 10 Image-header mountpoint=/
+ 40 50 Image-directory
+ ---- ---- Root-dirent
+ 110 10 demo/out
+Checksums: image=0xaaaa startup=0xbbbb

@@ -1,0 +1,18 @@
+Offset Size Name
+ 0 20 *.boot
+ 20 10 Startup-header flags1=0x1
+ 30 10 Image-header mountpoint=/
+ 40 50 Image-directory
+ ---- ---- Root-dirent
+ ---- 9 tmp -> /dev/shmem
+ ---- 8 bin/sh -> /bin/ksh
+ ---- b dev/console -> /dev/ser10
+ ---- 4 var/log -> /tmp
+ ---- 4 usr/tmp -> /tmp
+ 110 10 etc/dhcpcd.conf
+ 120 10 etc/hosts
+ 130 10 etc/netconfig
+ 140 10 etc/protocols
+ 150 10 etc/services
+ 160 10 etc/pf.os
+Checksums: image=0xaaaa startup=0xbbbb

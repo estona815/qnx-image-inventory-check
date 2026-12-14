@@ -1,0 +1,8 @@
+Offset Size Name
+  100   10 Image-header mountpoint=/
+ ---- ---- Root-dirent
+ 1000   10 proc/boot/keep
+ 1100    2 proc/boot/drop
+ ----    8 proc/boot/link -> /dev/old
+ 1200    4 proc/boot/resize
+Checksums: image=0xaaaa startup=0xbbbb

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Buildfile review | QNX 8.0</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f2f4f6;color:#142838;font:16px/1.55 system-ui;max-width:1100px;padding:28px 4vw 60px;overflow-wrap:anywhere}
+header,nav,.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header{border-bottom:1px solid #bdc9d2;padding-bottom:14px;color:#375367;font-size:14px}header b{letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;margin:26px 0 4px;line-height:1.15}
+p{margin:10px 0 18px;max-width:75ch}nav{justify-content:start;margin:18px 0 12px}
+button,input{font:inherit;padding:9px 14px;border:1px solid #9eafbd;border-radius:8px;background:white;color:inherit;max-width:100%;min-width:0}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:#163a55;border-color:#163a55}
+input{flex:1 1 210px}article,details{background:#fff;border:1px solid #ced7e1;border-radius:12px;padding:20px;margin:14px 0}
+h2{font:700 20px monospace;margin:0}small,.sub{color:#435d70;font-size:14px}.tag{font-size:13px;background:#ffefcc;color:#733e04;border-radius:5px;padding:3px 9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.side{background:#f1f5f9;padding:14px;border-radius:8px;min-width:0}.side:last-child{background:#e2f6f0}code{display:block;font:600 18px/1.5 monospace;margin:6px 0}
+a{color:#005f86;text-underline-offset:3px}summary{cursor:pointer;font-weight:600}details code{font:13px/1.5 monospace}footer{font-size:14px;color:#425d73}
+@media(max-width:650px){.pair{grid-template-columns:1fr}article,details{padding:13px}button{padding:8px;font-size:14px}nav{gap:6px}}
+#coverage{background:#fff5dd;color:#653b0b;padding:15px;border-left:5px solid #a65713;border-radius:6px}
+#coverage:empty{display:none}#coverage b{display:block}#coverage a{color:#174769}#coverage details{margin:8px 0;padding:10px}summary{cursor:pointer}
+</style>
+<header><b>QNX 8.0　/　HOST TOOLS</b><span>Buildfile review</span></header>
+<main><h1 id="title"></h1><p id="lead"></p>
+<div id="coverage"></div><nav aria-label="Filter declarations"><button id="changed"></button><button id="removed"></button><button id="added"></button><input type="search" id="query" aria-label="Search target or source" placeholder="Filter by path or source"></nav>
+<div class="sub" id="status" role="status"></div><div id="list"></div>
+<details><summary>Input fingerprints and exclusions</summary><div id="scope"></div></details>
+<footer>Only explicit placements recognized by the scanner are compared. Line moves alone are ignored. Review each difference against the intended board configuration. No permission, file content, image or boot checks were performed. Source links open GitHub when online.</footer></main>
+<script>
+const data={"scope": "Explicit declarations only. No image or hardware check.", "before": {"sha256": "4e0566574b01a968dc45c8bb0c594cf4fb215aa5b41cce8c2f0b4c5aeae1c2e7", "targets": 2, "excluded": {"unsupported_source": 1}, "omitted": [[3, "unsupported_source"]], "name": "Before", "url": null}, "after": {"sha256": "d0b37d3aa8713c04136dd96d5f672ad172d32ca5c2d038d02c3c0707d3901e9a", "targets": 2, "excluded": {"unsupported_source": 1}, "omitted": [[3, "unsupported_source"]], "name": "After", "url": null}, "shared": 2, "changed": [], "removed": [], "added": []};
+const $=id=>document.getElementById(id);
+function node(parent,tag,text,cls){
+ const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n;
+}
+if (!data) {
+ $('title').textContent='Generate a report first';
+ $('lead').textContent='Open boards.html for the Raspberry Pi example. For your own files run python3 -B review.py demo-a.build demo-b.build local.html in this folder, then open local.html.';
+ document.querySelector('nav').hidden=true;
+ document.querySelector('details').hidden=true;
+} else {
+const skipped=[data.before,data.after].flatMap(side=>side.omitted.map(([n,r])=>({side,n,r})));
+if(skipped.length){
+ const area=$('coverage');
+ node(area,'b','Partial comparison · '+skipped.length+' excluded items across both inputs');
+ node(area,'div','Counts below cover recognized placements only. Changes inside excluded items can go unseen. A block is counted once at its opening line.');
+ const panel=skipped.length>4?node(area,'details',''):area;
+ if(panel!==area)node(panel,'summary','Inspect excluded lines');
+ for(const {side,n,r} of skipped){
+  const row=node(panel,'div','');
+  const ref=node(row,side.url?'a':'span',side.name+' · line '+n);
+  if(side.url){ref.href=side.url+'#L'+n;ref.target='_blank';ref.rel='noopener noreferrer'}
+  node(row,'span',' · '+r.replaceAll('_',' '));
+ }
+}
+$('title').textContent=data.before.name+' → '+data.after.name;
+$('lead').textContent=data.shared+' targets appear in both buildfiles. '+'A path-only comparison misses changes to a shared target’s source, type or optional status.';
+const labels={changed:'Changed',removed:'Removed',added:'Added'};
+let active=Object.keys(labels).find(k=>data[k].length)||'changed';
+for(const key of Object.keys(labels)){
+ $(key).textContent=labels[key]+' '+data[key].length;
+ $(key).onclick=()=>{active=key;draw()};
+}
+for(const side of [data.before,data.after]){
+ node($('scope'),'p',side.name+' · '+side.targets+' explicit targets');
+ node($('scope'),'code',side.sha256);
+ node($('scope'),'small','Excluded · '+(Object.entries(side.excluded).map(([k,v])=>k+' '+v).join(' / ')||'none'));
+}
+function draw(){
+ $('list').replaceChildren();
+ const query=$('query').value.toLowerCase().trim();
+ for(const key of Object.keys(labels))$(key).setAttribute('aria-pressed',String(key===active));
+ for(const r of data[active]){
+ const parts=active==='changed'?[r.before,r.after]:active==='removed'?[r,null]:[null,r];
+ if(![r.target,...parts.map(p=>p?.source||'')].some(v=>v.toLowerCase().includes(query)))continue;
+ const item=node($('list'),'article',''),top=node(item,'div','','top');
+ node(top,'h2',r.target);node(top,'span',r.fields?r.fields.join(' + '):labels[active],'tag');
+ const pair=node(item,'div','','pair');
+ parts.forEach((p,i)=>{
+  const side=i?data.after:data.before,box=node(pair,'div','','side');
+  node(box,'small',side.name);
+  if(!p){node(box,'p','No matching explicit target');return}
+  node(box,'code',p.source);node(box,'small',p.kind+' · '+(p.optional?'optional':'required')+' · ');
+  const line=node(box,side.url?'a':'span','Line '+p.line);
+  if(side.url){line.href=side.url+'#L'+p.line;line.target='_blank';line.rel='noopener noreferrer'}
+ });
+ }
+ const count=$('list').childElementCount;
+ $('status').textContent=count?'Showing '+count+' of '+data[active].length+' '+labels[active].toLowerCase()+(data[active].length===1?' target':' targets'):(!query&&skipped.length?'No differences in this view of recognized placements. Check excluded lines above.':'No targets match this view.');
+}
+$('query').oninput=draw;draw();
+}
+</script></html>

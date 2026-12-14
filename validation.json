@@ -1,0 +1,107 @@
+{
+  "scope": "Host text inventory analysis only",
+  "upstream_commit": "573dda1a1ca387551e5413eeb84db5a4721e5ce3",
+  "upstream_buildfile": "https://raw.githubusercontent.com/qnx/bsp_raspberrypi-bcm2712-rpi5/573dda1a1ca387551e5413eeb84db5a4721e5ce3/images/rpi5.build",
+  "upstream_size": 33769,
+  "upstream_buildfile_sha256": "5171f670b64e49f9057dfd96a6b2531e14dee236a43dfdfcbf4bd69e56176b35",
+  "upstream_summary": {
+    "declarations": {
+      "link": 101,
+      "file": 206
+    },
+    "optional_declarations": 1,
+    "skipped": {
+      "global_attributes": 4,
+      "bootstrap": 1,
+      "script": 1,
+      "inline_body": 21,
+      "directory": 12
+    }
+  },
+  "retained_excerpt_sha256": "ad51ea5cf24006ed588f98cb348fa3cfed4b6dda4ea3eb50010128d4f23fd52e",
+  "eleven_excerpt_declarations_equal_full_source_lines": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254
+  ],
+  "synthetic_listing_measurement": {
+    "origin": "synthetic",
+    "sha256": "86fa2556cc5004245acf49e8bd52d9d4aebbea632d588fc1c84f86685cc80799",
+    "mountpoint": "/",
+    "matched": 8,
+    "differences": [
+      {
+        "target": "/dev/console",
+        "line": 3,
+        "status": "different_link_target",
+        "expected": "/dev/ser10",
+        "observed": "/dev/mock-uart"
+      },
+      {
+        "target": "/var/log",
+        "line": 4,
+        "status": "not_link",
+        "expected": "/tmp",
+        "observed": null
+      },
+      {
+        "target": "/etc/pf.os",
+        "line": 11,
+        "status": "absent"
+      }
+    ],
+    "optional_absent": []
+  },
+  "actual_rpi5_dumpifs_listing_verified": false,
+  "qnx_sdk_or_board_execution_performed": false,
+  "independent_real_board_validation": "Pending input from the same build with provenance",
+  "reused_v001_comparison_equals_previous_result": true,
+  "base_v001_manifest_unchanged": true,
+  "host_tools_detected_on_path": {
+    "dumpifs": false,
+    "mkifs": false,
+    "qcc": false
+  },
+  "review_files_sha256": {
+    "README.md": "882a89b088cac0f206eb934be85c70d3634ddea49b923760b88131ef6be70a20",
+    "compare_probe.py": "1b18ba00f6427d81eabaf9f914bf40091a22b6c8ed254cf6220c36b4448fe33b",
+    "image_inventory.py": "2f2db1ab648bb87d14cc308891396c0b6dc5d9d78ad793364e6e7185093198d9",
+    "listing_probe.py": "e1b1638ab0b1a8f4b7b01dd4f8beb8ebeeb44a91ac3b0585dfb1cc3cc221f855",
+    "probe.py": "28fd807f0a549257222515ae260cdef3aae81afc0fc6dd7d6b66c7e3d83ef4a2",
+    "rpi5-excerpt.synthetic.dumpifs.txt": "86fa2556cc5004245acf49e8bd52d9d4aebbea632d588fc1c84f86685cc80799",
+    "synthetic-after.txt": "87cedf2cd4b8efa5d542c8d71a3a6d0955455a5e2d578822570b9a3dc0ef05de",
+    "synthetic-before.txt": "842a2019ea74a7f92fe63972704c3895f47da65c33f1ec3053f7e26c55436463",
+    "test_image_inventory.py": "061f12dc56d0285efc8502496f0638fd9955c5ea2ac42a9932ac5be4eefe267d",
+    "third_party/qnx-rpi5/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "third_party/qnx-rpi5/provenance.json": "3ae0a3a1bd70979da970698e685c16007d123eb49c7e022473da4b530d748e6d",
+    "third_party/qnx-rpi5/rpi5-placement-excerpt.build": "ad51ea5cf24006ed588f98cb348fa3cfed4b6dda4ea3eb50010128d4f23fd52e"
+  },
+  "zero_declaration_comparison": {
+    "tested_inputs": [
+      "empty",
+      "comments_only",
+      "only_skipped_rows"
+    ],
+    "scan_exit": 0,
+    "comparison_exit": 2,
+    "empty_match_claim_emitted": false
+  },
+  "unit_test_groups_passed": 8,
+  "root_dirent_boundary_validation": {
+    "official_format": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/d/dumpifs.html",
+    "before_fix_regression_failures": 4,
+    "required_marker_occurrences": 1,
+    "requires_marker_after_image_header": true,
+    "pre_boundary_path_does_not_match": true,
+    "legacy_listing_comparison_sample_passed": true,
+    "probe_self_checks_passed": 6
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Buildfile review | QNX 8.0</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f2f4f6;color:#142838;font:16px/1.55 system-ui;max-width:1100px;padding:28px 4vw 60px;overflow-wrap:anywhere}
+header,nav,.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header{border-bottom:1px solid #bdc9d2;padding-bottom:14px;color:#375367;font-size:14px}header b{letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;margin:26px 0 4px;line-height:1.15}
+p{margin:10px 0 18px;max-width:75ch}nav{justify-content:start;margin:18px 0 12px}
+button,input{font:inherit;padding:9px 14px;border:1px solid #9eafbd;border-radius:8px;background:white;color:inherit;max-width:100%;min-width:0}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:#163a55;border-color:#163a55}
+input{flex:1 1 210px}article,details{background:#fff;border:1px solid #ced7e1;border-radius:12px;padding:20px;margin:14px 0}
+h2{font:700 20px monospace;margin:0}small,.sub{color:#435d70;font-size:14px}.tag{font-size:13px;background:#ffefcc;color:#733e04;border-radius:5px;padding:3px 9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.side{background:#f1f5f9;padding:14px;border-radius:8px;min-width:0}.side:last-child{background:#e2f6f0}code{display:block;font:600 18px/1.5 monospace;margin:6px 0}
+a{color:#005f86;text-underline-offset:3px}summary{cursor:pointer;font-weight:600}details code{font:13px/1.5 monospace}footer{font-size:14px;color:#425d73}
+@media(max-width:650px){.pair{grid-template-columns:1fr}article,details{padding:13px}button{padding:8px;font-size:14px}nav{gap:6px}}
+#coverage{background:#fff5dd;color:#653b0b;padding:15px;border-left:5px solid #a65713;border-radius:6px}
+#coverage:empty{display:none}#coverage b{display:block}#coverage a{color:#174769}#coverage details{margin:8px 0;padding:10px}summary{cursor:pointer}
+</style>
+<header><b>QNX 8.0　/　HOST TOOLS</b><span>Buildfile review</span></header>
+<main><h1 id="title"></h1><p id="lead"></p>
+<div id="coverage"></div><nav aria-label="Filter declarations"><button id="changed"></button><button id="removed"></button><button id="added"></button><input type="search" id="query" aria-label="Search target or source" placeholder="Filter by path or source"></nav>
+<div class="sub" id="status" role="status"></div><div id="list"></div>
+<details><summary>Input fingerprints and exclusions</summary><div id="scope"></div></details>
+<footer>Only explicit placements recognized by the scanner are compared. Line moves alone are ignored. Review each difference against the intended board configuration. No permission, file content, image or boot checks were performed. Source links open GitHub when online.</footer></main>
+<script>
+const data={"scope": "Explicit declarations only. No image or hardware check.", "before": {"sha256": "933b999fcd8918defcadc4751cf8b18fc97b825774235a56501f260dbbff9c33", "targets": 293, "excluded": {"global_attributes": 4, "bootstrap": 1, "script": 1, "inline_body": 12, "directory": 12}, "omitted": [[10, "bootstrap"], [15, "script"], [201, "inline_body"], [316, "inline_body"], [319, "inline_body"], [388, "inline_body"], [452, "inline_body"], [528, "inline_body"], [540, "inline_body"], [547, "inline_body"], [553, "inline_body"], [563, "directory"], [564, "directory"], [565, "directory"], [566, "directory"], [567, "directory"], [568, "directory"], [569, "directory"], [570, "directory"], [571, "directory"], [572, "directory"], [573, "directory"], [574, "directory"], [757, "inline_body"], [774, "inline_body"], [788, "inline_body"]], "name": "Raspberry Pi 4", "url": "https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/images/rpi4.build"}, "after": {"sha256": "5171f670b64e49f9057dfd96a6b2531e14dee236a43dfdfcbf4bd69e56176b35", "targets": 307, "excluded": {"global_attributes": 4, "bootstrap": 1, "script": 1, "inline_body": 21, "directory": 12}, "omitted": [[10, "bootstrap"], [15, "script"], [167, "inline_body"], [282, "inline_body"], [285, "inline_body"], [353, "inline_body"], [367, "inline_body"], [432, "inline_body"], [481, "inline_body"], [493, "inline_body"], [500, "inline_body"], [506, "inline_body"], [516, "directory"], [517, "directory"], [518, "directory"], [519, "directory"], [520, "directory"], [521, "directory"], [522, "directory"], [523, "directory"], [524, "directory"], [525, "directory"], [526, "directory"], [527, "directory"], [710, "inline_body"], [728, "inline_body"], [742, "inline_body"], [759, "inline_body"], [770, "inline_body"], [782, "inline_body"], [797, "inline_body"], [851, "inline_body"], [864, "inline_body"], [901, "inline_body"], [905, "inline_body"]], "name": "Raspberry Pi 5", "url": "https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5/blob/573dda1a1ca387551e5413eeb84db5a4721e5ce3/images/rpi5.build"}, "shared": 283, "changed": [{"target": "/dev/console", "fields": ["source"], "before": {"line": 155, "target": "/dev/console", "kind": "link", "source": "/dev/ser1", "optional": false}, "after": {"line": 122, "target": "/dev/console", "kind": "link", "source": "/dev/ser10", "optional": false}}], "removed": [{"line": 805, "target": "/bin/gpio-bcm2711", "kind": "file", "source": "gpio-bcm2711", "optional": false}, {"line": 810, "target": "/bin/mbox-bcm2711", "kind": "file", "source": "mbox-bcm2711", "optional": false}, {"line": 223, "target": "/lib/dll/devs-genet.so", "kind": "file", "source": "devs-genet.so", "optional": false}, {"line": 348, "target": "/lib/dll/devu-hcd-bcm2711-xhci.so", "kind": "file", "source": "devu-hcd-bcm2711-xhci.so", "optional": false}, {"line": 384, "target": "/lib/dll/pci/pci_hw-bcm2711-rpi4.so", "kind": "file", "source": "pci/pci_hw-bcm2711-rpi4.so", "optional": false}, {"line": 184, "target": "/sbin/devb-sdmmc-bcm2711", "kind": "file", "source": "devb-sdmmc-bcm2711", "optional": false}, {"line": 169, "target": "/sbin/devc-serminiuart", "kind": "file", "source": "devc-serminiuart", "optional": false}, {"line": 170, "target": "/sbin/devc-serpl011", "kind": "file", "source": "devc-serpl011", "optional": false}, {"line": 372, "target": "/sbin/i2c-bcm2711", "kind": "file", "source": "i2c-bcm2711", "optional": false}, {"line": 450, "target": "/sbin/spi-bcm2711", "kind": "file", "source": "spi-bcm2711", "optional": false}], "added": [{"line": 879, "target": "/bin/gpio-aon-bcm", "kind": "file", "source": "gpio-aon-bcm", "optional": false}, {"line": 880, "target": "/bin/gpio-bcm", "kind": "file", "source": "gpio-bcm", "optional": false}, {"line": 881, "target": "/bin/gpio-rp1", "kind": "file", "source": "gpio-rp1", "optional": false}, {"line": 886, "target": "/bin/mbox-bcm", "kind": "file", "source": "mbox-bcm", "optional": false}, {"line": 928, "target": "/etc/firmware/firmware.bin", "kind": "file", "source": "firmware/bcm43455_firmware_pkg/brcmfmac43455-sdio.bin", "optional": false}, {"line": 930, "target": "/etc/firmware/firmware.clm_blob", "kind": "file", "source": "firmware/bcm43455_firmware_pkg/brcmfmac43455-sdio.clm_blob", "optional": false}, {"line": 929, "target": "/etc/firmware/nvram.txt", "kind": "file", "source": "firmware/bcm43455_firmware_pkg/brcmfmac43455-sdio.txt", "optional": false}, {"line": 921, "target": "/etc/system/config/wpa_supplicant.conf", "kind": "file", "source": "wpa_supplicant-2.11.conf", "optional": false}, {"line": 189, "target": "/lib/dll/devs-cgem.so", "kind": "file", "source": "devs-cgem.so", "optional": false}, {"line": 917, "target": "/lib/dll/devs-qwdi_dhd_sdio-2_11-rpi5.so", "kind": "file", "source": "devs-qwdi_dhd_sdio-2_11-rpi5.so", "optional": false}, {"line": 314, "target": "/lib/dll/devu-hcd-dwc3-xhci.so", "kind": "file", "source": "devu-hcd-dwc3-xhci.so", "optional": false}, {"line": 350, "target": "/lib/dll/pci/pci_hw-bcm2712-rpi5.so", "kind": "file", "source": "pci/pci_hw-bcm2712-rpi5.so", "optional": false}, {"line": 150, "target": "/sbin/devb-sdmmc-bcm2712", "kind": "file", "source": "devb-sdmmc-bcm2712", "optional": false}, {"line": 136, "target": "/sbin/devc-serpl011-rpi5", "kind": "file", "source": "devc-serpl011-rpi5", "optional": false}, {"line": 896, "target": "/sbin/fan-rpi5", "kind": "file", "source": "fan-rpi5", "optional": false}, {"line": 338, "target": "/sbin/i2c-dwc-rpi5", "kind": "file", "source": "i2c-dwc-rpi5", "optional": false}, {"line": 891, "target": "/sbin/msix-rp1", "kind": "file", "source": "msix-rp1", "optional": false}, {"line": 430, "target": "/sbin/spi-dwc", "kind": "file", "source": "spi-dwc", "optional": false}, {"line": 923, "target": "/usr/sbin/hostapd", "kind": "file", "source": "hostapd-2.11", "optional": false}, {"line": 924, "target": "/usr/sbin/hostapd_cli", "kind": "file", "source": "hostapd_cli-2.11", "optional": false}, {"line": 926, "target": "/usr/sbin/wl", "kind": "file", "source": "wl_sdio", "optional": false}, {"line": 918, "target": "/usr/sbin/wpa_cli", "kind": "file", "source": "wpa_cli-2.11", "optional": false}, {"line": 919, "target": "/usr/sbin/wpa_passphrase", "kind": "file", "source": "wpa_passphrase-2.11", "optional": false}, {"line": 920, "target": "/usr/sbin/wpa_supplicant", "kind": "file", "source": "wpa_supplicant-2.11", "optional": false}]};
+const $=id=>document.getElementById(id);
+function node(parent,tag,text,cls){
+ const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n;
+}
+if (!data) {
+ $('title').textContent='Generate a report first';
+ $('lead').textContent='Open boards.html for the Raspberry Pi example. For your own files run python3 -B review.py demo-a.build demo-b.build local.html in this folder, then open local.html.';
+ document.querySelector('nav').hidden=true;
+ document.querySelector('details').hidden=true;
+} else {
+const skipped=[data.before,data.after].flatMap(side=>side.omitted.map(([n,r])=>({side,n,r})));
+if(skipped.length){
+ const area=$('coverage');
+ node(area,'b','Partial comparison · '+skipped.length+' excluded items across both inputs');
+ node(area,'div','Counts below cover recognized placements only. Changes inside excluded items can go unseen. A block is counted once at its opening line.');
+ const panel=skipped.length>4?node(area,'details',''):area;
+ if(panel!==area)node(panel,'summary','Inspect excluded lines');
+ for(const {side,n,r} of skipped){
+  const row=node(panel,'div','');
+  const ref=node(row,side.url?'a':'span',side.name+' · line '+n);
+  if(side.url){ref.href=side.url+'#L'+n;ref.target='_blank';ref.rel='noopener noreferrer'}
+  node(row,'span',' · '+r.replaceAll('_',' '));
+ }
+}
+$('title').textContent=data.before.name+' → '+data.after.name;
+$('lead').textContent=data.shared+' targets appear in both buildfiles. '+'A path-only comparison misses changes to a shared target’s source, type or optional status.';
+const labels={changed:'Changed',removed:'Removed',added:'Added'};
+let active=Object.keys(labels).find(k=>data[k].length)||'changed';
+for(const key of Object.keys(labels)){
+ $(key).textContent=labels[key]+' '+data[key].length;
+ $(key).onclick=()=>{active=key;draw()};
+}
+for(const side of [data.before,data.after]){
+ node($('scope'),'p',side.name+' · '+side.targets+' explicit targets');
+ node($('scope'),'code',side.sha256);
+ node($('scope'),'small','Excluded · '+(Object.entries(side.excluded).map(([k,v])=>k+' '+v).join(' / ')||'none'));
+}
+function draw(){
+ $('list').replaceChildren();
+ const query=$('query').value.toLowerCase().trim();
+ for(const key of Object.keys(labels))$(key).setAttribute('aria-pressed',String(key===active));
+ for(const r of data[active]){
+ const parts=active==='changed'?[r.before,r.after]:active==='removed'?[r,null]:[null,r];
+ if(![r.target,...parts.map(p=>p?.source||'')].some(v=>v.toLowerCase().includes(query)))continue;
+ const item=node($('list'),'article',''),top=node(item,'div','','top');
+ node(top,'h2',r.target);node(top,'span',r.fields?r.fields.join(' + '):labels[active],'tag');
+ const pair=node(item,'div','','pair');
+ parts.forEach((p,i)=>{
+  const side=i?data.after:data.before,box=node(pair,'div','','side');
+  node(box,'small',side.name);
+  if(!p){node(box,'p','No matching explicit target');return}
+  node(box,'code',p.source);node(box,'small',p.kind+' · '+(p.optional?'optional':'required')+' · ');
+  const line=node(box,side.url?'a':'span','Line '+p.line);
+  if(side.url){line.href=side.url+'#L'+p.line;line.target='_blank';line.rel='noopener noreferrer'}
+ });
+ }
+ const count=$('list').childElementCount;
+ $('status').textContent=count?'Showing '+count+' of '+data[active].length+' '+labels[active].toLowerCase()+(data[active].length===1?' target':' targets'):(!query&&skipped.length?'No differences in this view of recognized placements. Check excluded lines above.':'No targets match this view.');
+}
+$('query').oninput=draw;draw();
+}
+</script></html>
