@@ -22,7 +22,7 @@
 </section>
 <p>The controls select one of 21 recorded command results. The browser runs no Python. All 21 examples in this section are synthetic. The buildfile excerpt comes from the <a href="https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5/blob/573dda1a1ca387551e5413eeb84db5a4721e5ce3/images/rpi5.build">Raspberry Pi 5 board support package</a>.</p>
 <article><h2>03 &nbsp; Run the check on your host</h2>
-<ol><li><span id="archive">Use the source folder containing this lesson.</span> It contains the host tool and synthetic examples. No QNX SDK or system image is included. Open a terminal in the folder containing <code>image_inventory.py</code>. The bundled examples need Python 3.9 or later and its standard library.</li>
+<ol><li><span id="archive"><a href="https://github.com/estona815/qnx-image-inventory-check/archive/refs/heads/main.zip">Download the lab ZIP</a> and extract it, or use your existing copy. <a href="https://github.com/estona815/qnx-image-inventory-check">Browse the source on GitHub</a>.</span> It contains the host tool and synthetic examples. No QNX SDK or system image is included. Open a terminal in the folder containing <code>image_inventory.py</code>. The bundled examples need Python 3.9 or later and its standard library.</li>
 <li>Run the command above. In a POSIX shell, immediately run <code>echo $?</code> to read the exit code. Exit 0 means the selected checks passed. Exit 1 identifies a difference. Exit 2 means the scanner could not make a comparison. Run each command separately if your shell exits on errors.</li>
 </ol>
 <section><h2>Compare your terminal output</h2>

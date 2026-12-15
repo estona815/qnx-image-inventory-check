@@ -100,6 +100,6 @@ From the extracted folder on macOS, run this before starting a replay.
 
     shasum -a 256 -c SHA256SUMS
 
-All 66 files should pass. SHA256SUMS covers every packaged file except itself.
+All 67 files should pass. SHA256SUMS covers every packaged file except itself.
 It checks the extracted bytes against the bundled manifest. It cannot authenticate the publisher.
 The hashes inside validation.json document an earlier inventory experiment and apply only to that snapshot.
